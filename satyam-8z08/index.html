@@ -13,7 +13,8 @@
 <style>
 :root{--mar:#8e0a12;--org:#be0d18;--ink:#1d1a1c;--grey:#625d60;--line:#dccfd1;--tint:#fcf1f1;--bg:#f6f3f3;--card:#fff;--ok:#13693f;--bad:#a8261b}
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+.g2>*,.g3>*,.szr>*{min-width:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati","Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;-webkit-text-size-adjust:100%}
 .top{background:#fff;padding:calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 8px calc(14px + env(safe-area-inset-left));display:flex;align-items:center;gap:12px;border-bottom:4px solid var(--org);position:sticky;top:0;z-index:5}
 .top img{height:34px;width:auto}
@@ -27,16 +28,16 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati",
 .card h2{font-size:15px;margin:0 0 10px;color:var(--mar);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
 .card h2:before{content:"";width:4px;height:16px;background:var(--org);border-radius:2px}
 label{display:block;font-size:13px;color:var(--grey);margin:0 0 4px;font-weight:600}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:9px;background:#fffdf3;color:var(--ink)}
+input,select,textarea{width:100%;min-height:48px;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:9px;background:#fffdf3;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:3px solid #f6c3c6;border-color:var(--org)}
 textarea{min-height:90px;resize:vertical}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .f{margin-bottom:10px}
-.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px 16px;cursor:pointer;background:var(--tint);color:var(--mar)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;min-height:48px;padding:13px 16px;cursor:pointer;background:var(--tint);color:var(--mar)}
 .btn.pri{background:var(--org);color:#fff}
 .btn.nv{background:var(--mar);color:#fff}
-.btn.sm{padding:9px 13px;font-size:14px}
+.btn.sm{min-height:44px;padding:10px 14px;font-size:15px}
 .btn.dg{background:#fdeceb;color:var(--bad)}
 .btn:disabled{opacity:.5}
 .row2{display:flex;gap:10px}
@@ -59,10 +60,11 @@ textarea{min-height:90px;resize:vertical}
 .okbox{background:#ddf3e4;color:var(--ok);border-radius:10px;padding:10px 12px;font-weight:700;margin-bottom:12px}
 .modal{position:fixed;inset:0;background:rgba(40,0,10,.55);z-index:20;display:none;align-items:flex-end;justify-content:center}
 .modal.on{display:flex}
-.sheet{background:#fff;width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 @media(min-width:700px){.modal{align-items:center}.sheet{border-radius:18px}}
 .sheet h3{margin:0 0 12px;color:var(--mar)}
-.area{font-weight:800;color:var(--mar);text-align:center;margin:2px 0 10px;white-space:pre-line}
+.area{width:100%;font-weight:800;font-size:14px;line-height:1.35;color:var(--mar);text-align:center;white-space:pre-line}.area:empty{display:none}
+#mErr{width:100%;color:var(--bad);font-weight:600}#mErr:empty{display:none}
 .mini{font-size:13px;color:var(--grey)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:#1d1a1c;color:#fff;padding:10px 16px;border-radius:10px;z-index:30;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
 .toast.on{opacity:1}
@@ -73,8 +75,10 @@ textarea{min-height:90px;resize:vertical}
 .kind button{flex:1;border:0;background:#fff;color:var(--mar);font:inherit;font-weight:700;padding:11px;cursor:pointer}
 .kind button.on{background:var(--mar);color:#fff}
 .szw{margin-bottom:8px}
-.szr{display:grid;grid-template-columns:1fr 1fr .8fr auto;gap:6px;align-items:end}
-.szr .x{padding:12px}
+.szr{display:grid;grid-template-columns:1fr 1fr .7fr 44px;gap:6px;align-items:end}
+.szr input{padding:12px 8px}
+.macts{flex-wrap:wrap;position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:#fff;padding:10px 0 calc(6px + env(safe-area-inset-bottom));margin-top:8px;border-top:1px solid var(--line);display:flex;gap:10px}
+.szr .x{padding:0;width:44px}
 .chk{font-size:13px;font-weight:700;color:var(--ok);min-height:17px;margin-top:2px;display:flex;gap:14px;flex-wrap:wrap}
 .chk .e{color:var(--bad)}
 .hint{background:#fff3e8;border:1px solid #ffd2a8;border-radius:8px;padding:6px 10px;font-size:13px;color:#7a3a00;margin-bottom:8px}
@@ -85,7 +89,7 @@ textarea{min-height:90px;resize:vertical}
 .kb .main{flex:1}
 #install{background:#fff3e8;border:1.5px solid #ffd2a8;border-radius:10px;padding:10px 12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
 #install[hidden]{display:none!important}
-@media(max-width:480px){.g3{grid-template-columns:1fr 1fr}.top small{display:none}.top img{height:30px}}
+@media(max-width:480px){.g3{grid-template-columns:1fr 1fr}.wrap{padding-left:10px;padding-right:10px}.card{padding:12px}.top small{display:none}.top img{height:30px}}
 </style></head>
 <body>
 <div class="top">
@@ -178,6 +182,17 @@ textarea{min-height:90px;resize:vertical}
     <label data-i="szTitle"></label>
     <div id="szRows"></div>
     <button type="button" class="btn sm" id="addSz" style="margin-bottom:10px"></button>
+  </div>
+  <div id="boxO" class="g2">
+    <div class="f"><label data-i="qty"></label><input id="iQty" inputmode="decimal"></div>
+    <div class="f"><label data-i="unit"></label><input id="iUnit" list="dlUnit" autocomplete="off"></div>
+  </div>
+  <div class="g2">
+    <div class="f"><label id="rateLab"></label><input id="iRate" inputmode="decimal" placeholder="0.00"></div>
+    <div class="f"><label data-i="hsn"></label><input id="iHsn" list="dlHsn" inputmode="numeric" autocomplete="off"></div>
+  </div>
+  <div class="mini" style="margin:-4px 0 6px" data-i="hsnHint"></div>
+  <div id="boxP">
     <div class="proc">
       <b data-i="procT"></b>
       <div class="g2" style="margin-top:8px">
@@ -191,24 +206,12 @@ textarea{min-height:90px;resize:vertical}
       </div>
       <div class="f"><label data-i="hoName"></label><input id="hName" list="dlHole" autocomplete="off" placeholder="Hole"></div>
     </div>
-    </div>
   </div>
-  <div id="boxO" class="g2">
-    <div class="f"><label data-i="qty"></label><input id="iQty" inputmode="decimal"></div>
-    <div class="f"><label data-i="unit"></label><input id="iUnit" list="dlUnit" autocomplete="off"></div>
-  </div>
-  <div class="g2">
-    <div class="f"><label id="rateLab"></label><input id="iRate" inputmode="decimal" placeholder="0.00"></div>
-    <div class="f"><label data-i="hsn"></label><input id="iHsn" list="dlHsn" inputmode="numeric" autocomplete="off"></div>
-  </div>
-  <div class="mini" style="margin:-4px 0 6px" data-i="hsnHint"></div>
   <datalist id="dlUnit"></datalist>
   <datalist id="dlEdge"><option value="Edge polishing"><option value="Bevelling"><option value="Edge grinding"><option value="Pencil edge"></datalist>
   <datalist id="dlHole"><option value="Hole"><option value="Cut-out"><option value="Notch"></datalist>
   <datalist id="dlHsn"><option value="7005"><option value="7007"><option value="7009"><option value="7004"><option value="7016"><option value="8302"><option value="7604"></datalist>
-  <div class="area" id="mAmt"></div>
-  <div class="mini" id="mErr" style="color:var(--bad);min-height:18px"></div>
-  <div style="display:flex;gap:10px"><button class="btn" id="mCancel" style="flex:1"></button><button class="btn pri" id="mOk" style="flex:2"></button></div>
+  <div class="macts"><div class="area" id="mAmt"></div><div class="mini" id="mErr"></div><button class="btn" id="mCancel" style="flex:1"></button><button class="btn pri" id="mOk" style="flex:2"></button></div>
 </div></div>
 
 <div class="modal" id="kitModal"><div class="sheet">
@@ -629,7 +632,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const P='sg_';
 
 const T={
-en:{appSub:'Quotation maker',cust:'Customer',name:'Customer name',addr:'Address',site:'Site / project (optional)',attn:'Kind attention / mobile',gstin:'Customer GSTIN (optional)',subj:'Subject line',invno:'Quotation no.',date:'Date',taxm:'GST type',taxIntra:'Within Gujarat: CGST + SGST',taxInter:'Other state: IGST',items:'Items',addI:'+ Add item',addK:'+ Add kit',itemHint:'Add one line for each item. Use Copy for similar lines. Glass is listed first, then hardware.',extra:'Discount and charges',disc:'Discount (Rs.)',discNote:'Taken off before GST.',freight:'Transport / freight (Rs.)',freightNote:'Added after GST. No GST on this amount.',totals:'Totals',settings:'Settings',gstRate:'GST % (total)',valid:'Valid for (days)',round:'Round off total to nearest rupee',terms:'Terms and conditions (one per line)',resetTerms:'Reset terms',saved:'Saved quotations',newQ:'New',saveQ:'Save',pdfQ:'Make PDF',kindG:'Glass (by size)',kindO:'Hardware / other (qty x rate)',desc:'Item name',det:'Details (optional)',hsn:'HSN (optional)',hsnHint:'Examples: 7005 float glass, 7007 toughened, 7009 mirror, 8302 hardware. Please confirm HSN with your accountant.',szUnit:'Size unit',uIn:'inch (with dora)',uFt:'feet',doraHint:'Inch: type dora after the dot. 1 inch = 8 dora. Example: 36.5 means 36 inch 5 dora (36 5/8). Only 0 to 7 after the dot.',szTitle:'Sizes: width x height x pieces',wLab:'Width',hLab:'Height',pLab:'Pcs',addSz:'+ Add another size',rateSq:'Rate per sq.ft (Rs.)',qty:'Qty',unit:'Unit',rate:'Rate (Rs.)',procT:'Edge work and holes (optional)',edName:'Edge work (name)',edSides:'Edges',edAll:'All 4 sides',edW:'Width sides only (2)',edH:'Height sides only (2)',edRate:'Edge work rate per running ft (Rs.)',hoName:'Name on PDF (optional, e.g. Hole, Cut-out)',hoCnt:'Holes / cut-outs per piece (number)',hoRate:'Rate each (Rs.)',edit:'Edit',copy:'Copy',del:'Delete',cancel:'Cancel',ok:'Save item',addTitle:'Add item',editTitle:'Edit item',allok:'All OK. Ready to make the PDF.',sub:'Sub total',discL:'Discount',taxable:'Taxable value',tr:'Transport / freight',ro:'Round off',gt:'Grand total',nitem:'Total items',tarea:'Total glass area',none:'No items added yet.',empty:'No saved quotations yet.',load:'Open',confirmNew:'Start a new quotation? Unsaved changes are lost.',confirmDel:'Delete this?',saveName:'Saved',pdfDone:'PDF ready',install:'To keep this as an app: open the browser menu and choose Install app / Add to Home screen.',inv:'Please fix:',gGlass:'GLASS',gHard:'HARDWARE & OTHER ITEMS',kitT:'Add a kit',kitHint:'A kit adds the glass and fittings for one job. Quantities are only suggestions. Then fill the sizes and rates, and edit or delete lines you do not need.',kitSave:'Save current items as a new kit',kitClose:'Close',kitAdded:'Kit added. Now fill sizes and rates.',kitName:'Name for this kit',kitNone:'Add some items first.',backupT:'Backup and restore',backupNote:'Saved quotations stay only in this phone. Make a backup file now and then (keep it on WhatsApp or Drive). Restore it on a new phone.',bkBtn:'Backup (save file)',rsBtn:'Restore from file',rsOk:'Restored',rsBad:'This is not a Satyam Glass backup file.',rsConfirm:'Restore will replace the saved quotations and settings in this phone with the file. Continue?',bkDone:'Backup file ready'},
+en:{appSub:'Quotation maker',cust:'Customer',name:'Customer name',addr:'Address',site:'Site / project (optional)',attn:'Kind attention / mobile',gstin:'Customer GSTIN (optional)',subj:'Subject line',invno:'Quotation no.',date:'Date',taxm:'GST type',taxIntra:'Within Gujarat: CGST + SGST',taxInter:'Other state: IGST',items:'Items',addI:'+ Add item',addK:'+ Add kit',itemHint:'Add one line for each item. Use Copy for similar lines. Glass is listed first, then hardware.',extra:'Discount and charges',disc:'Discount (Rs.)',discNote:'Taken off before GST.',freight:'Transport / freight (Rs.)',freightNote:'Added after GST. No GST on this amount.',totals:'Totals',settings:'Settings',gstRate:'GST % (total)',valid:'Valid for (days)',round:'Round off total to nearest rupee',terms:'Terms and conditions (one per line)',resetTerms:'Reset terms',saved:'Saved quotations',newQ:'New',saveQ:'Save',pdfQ:'Make PDF',kindG:'Glass (by size)',kindO:'Hardware / other (qty x rate)',desc:'Item name',det:'Details (optional)',hsn:'HSN (optional)',hsnHint:'Examples: 7005 float glass, 7007 toughened, 7009 mirror, 8302 hardware. Please confirm HSN with your accountant.',szUnit:'Size unit',uIn:'inch (with dora)',uFt:'feet',doraHint:'Inch: type dora after the dot. 1 inch = 8 dora. Example: 36.5 means 36 inch 5 dora (36 5/8). Only 0 to 7 after the dot.',szTitle:'Sizes: width x height x pieces',wLab:'Width',hLab:'Height',pLab:'Pcs',addSz:'+ Add another size',rateSq:'Rate per sq.ft (Rs.)',qty:'Qty',unit:'Unit',rate:'Rate (Rs.)',procT:'Edge work and holes (optional)',edName:'Edge work (name)',edSides:'Edges',edAll:'All 4 sides',edW:'Width sides only (2)',edH:'Height sides only (2)',edRate:'Edge work rate per running ft (Rs.)',hoName:'Name on PDF (optional, e.g. Hole, Cut-out)',hoCnt:'Holes per piece',hoRate:'Rate each (Rs.)',edit:'Edit',copy:'Copy',del:'Delete',cancel:'Cancel',ok:'Save item',addTitle:'Add item',editTitle:'Edit item',allok:'All OK. Ready to make the PDF.',sub:'Sub total',discL:'Discount',taxable:'Taxable value',tr:'Transport / freight',ro:'Round off',gt:'Grand total',nitem:'Total items',tarea:'Total glass area',none:'No items added yet.',empty:'No saved quotations yet.',load:'Open',confirmNew:'Start a new quotation? Unsaved changes are lost.',confirmDel:'Delete this?',saveName:'Saved',pdfDone:'PDF ready',install:'To keep this as an app: open the browser menu and choose Install app / Add to Home screen.',inv:'Please fix:',gGlass:'GLASS',gHard:'HARDWARE & OTHER ITEMS',kitT:'Add a kit',kitHint:'A kit adds the glass and fittings for one job. Quantities are only suggestions. Then fill the sizes and rates, and edit or delete lines you do not need.',kitSave:'Save current items as a new kit',kitClose:'Close',kitAdded:'Kit added. Now fill sizes and rates.',kitName:'Name for this kit',kitNone:'Add some items first.',backupT:'Backup and restore',backupNote:'Saved quotations stay only in this phone. Make a backup file now and then (keep it on WhatsApp or Drive). Restore it on a new phone.',bkBtn:'Backup (save file)',rsBtn:'Restore from file',rsOk:'Restored',rsBad:'This is not a Satyam Glass backup file.',rsConfirm:'Restore will replace the saved quotations and settings in this phone with the file. Continue?',bkDone:'Backup file ready'},
 hi:{appSub:'कोटेशन मेकर',cust:'ग्राहक',name:'ग्राहक का नाम',addr:'पता',site:'साइट / प्रोजेक्ट (वैकल्पिक)',attn:'ध्यानार्थ / मोबाइल',gstin:'ग्राहक GSTIN (वैकल्पिक)',subj:'विषय',invno:'कोटेशन नंबर',date:'तारीख',taxm:'GST प्रकार',taxIntra:'गुजरात के अंदर: CGST + SGST',taxInter:'दूसरा राज्य: IGST',items:'आइटम',addI:'+ आइटम जोड़ें',addK:'+ किट जोड़ें',itemHint:'हर आइटम की एक लाइन जोड़ें। मिलती-जुलती लाइन के लिए Copy इस्तेमाल करें। पहले कांच, फिर हार्डवेयर दिखता है।',extra:'डिस्काउंट और खर्च',disc:'डिस्काउंट (रु.)',discNote:'GST से पहले घटाया जाएगा।',freight:'ट्रांसपोर्ट / भाड़ा (रु.)',freightNote:'GST के बाद जुड़ेगा। इस पर GST नहीं लगता।',totals:'कुल',settings:'सेटिंग',gstRate:'GST % (कुल)',valid:'वैधता (दिन)',round:'कुल रकम नज़दीकी रुपये में',terms:'नियम और शर्तें (हर लाइन में एक)',resetTerms:'शर्तें रीसेट करें',saved:'सेव किए हुए कोटेशन',newQ:'नया',saveQ:'सेव',pdfQ:'PDF बनाएं',kindG:'कांच (साइज़ से)',kindO:'हार्डवेयर / अन्य (मात्रा x दर)',desc:'आइटम का नाम',det:'विवरण (वैकल्पिक)',hsn:'HSN (वैकल्पिक)',hsnHint:'उदाहरण: 7005 फ्लोट ग्लास, 7007 टफन, 7009 मिरर, 8302 हार्डवेयर। HSN अपने अकाउंटेंट से पक्का कर लें।',szUnit:'साइज़ की इकाई',uIn:'इंच (दोरा के साथ)',uFt:'फ़ुट',doraHint:'इंच: दोरा बिंदु (.) के बाद लिखें। 1 इंच = 8 दोरा। उदाहरण: 36.5 = 36 इंच 5 दोरा (36 5/8)। बिंदु के बाद सिर्फ 0 से 7।',szTitle:'साइज़: चौड़ाई x ऊँचाई x पीस',wLab:'चौड़ाई',hLab:'ऊँचाई',pLab:'पीस',addSz:'+ दूसरा साइज़ जोड़ें',rateSq:'दर प्रति वर्ग फ़ुट (रु.)',qty:'मात्रा',unit:'इकाई',rate:'दर (रु.)',procT:'एज वर्क और छेद (वैकल्पिक)',edName:'एज वर्क (नाम)',edSides:'किनारे',edAll:'चारों तरफ',edW:'सिर्फ चौड़ाई वाले (2)',edH:'सिर्फ ऊँचाई वाले (2)',edRate:'एज वर्क दर प्रति रनिंग फ़ुट (रु.)',hoName:'PDF में नाम (वैकल्पिक, जैसे Hole, Cut-out)',hoCnt:'प्रति पीस छेद / कटआउट (संख्या)',hoRate:'हर एक की दर (रु.)',edit:'बदलें',copy:'कॉपी',del:'हटाएं',cancel:'रद्द',ok:'आइटम सेव करें',addTitle:'आइटम जोड़ें',editTitle:'आइटम बदलें',allok:'सब ठीक है। PDF बना सकते हैं।',sub:'उप-योग',discL:'डिस्काउंट',taxable:'कर योग्य मूल्य',tr:'ट्रांसपोर्ट / भाड़ा',ro:'राउंड ऑफ',gt:'कुल रकम',nitem:'कुल आइटम',tarea:'कुल कांच क्षेत्रफल',none:'अभी कोई आइटम नहीं जोड़ा।',empty:'अभी कोई सेव कोटेशन नहीं।',load:'खोलें',confirmNew:'नया कोटेशन शुरू करें? बिना सेव किया बदलाव मिट जाएगा।',confirmDel:'यह हटाएं?',saveName:'सेव हो गया',pdfDone:'PDF तैयार',install:'ऐप की तरह रखने के लिए: ब्राउज़र मेनू में Install app / Add to Home screen चुनें।',inv:'कृपया ठीक करें:',gGlass:'कांच',gHard:'हार्डवेयर और अन्य',kitT:'किट जोड़ें',kitHint:'किट से एक काम का कांच और फिटिंग एक साथ जुड़ जाती है। मात्रा सिर्फ सुझाव है। फिर साइज़ और दर भरें, और जो नहीं चाहिए उसे हटा दें।',kitSave:'मौजूदा आइटम को नई किट में सेव करें',kitClose:'बंद करें',kitAdded:'किट जुड़ गई। अब साइज़ और दर भरें।',kitName:'इस किट का नाम',kitNone:'पहले कुछ आइटम जोड़ें।',backupT:'बैकअप और रिस्टोर',backupNote:'सेव कोटेशन सिर्फ इसी फोन में रहते हैं। बीच-बीच में बैकअप फाइल बनाएं (WhatsApp या Drive में रखें)। नए फोन में रिस्टोर करें।',bkBtn:'बैकअप (फाइल सेव)',rsBtn:'फाइल से रिस्टोर',rsOk:'रिस्टोर हो गया',rsBad:'यह Satyam Glass की बैकअप फाइल नहीं है।',rsConfirm:'रिस्टोर करने पर इस फोन के सेव कोटेशन और सेटिंग फाइल से बदल जाएंगे। आगे बढ़ें?',bkDone:'बैकअप फाइल तैयार'},
 gu:{appSub:'ક્વોટેશન મેકર',cust:'ગ્રાહક',name:'ગ્રાહકનું નામ',addr:'સરનામું',site:'સાઇટ / પ્રોજેક્ટ (વૈકલ્પિક)',attn:'ધ્યાનાર્થે / મોબાઇલ',gstin:'ગ્રાહક GSTIN (વૈકલ્પિક)',subj:'વિષય',invno:'ક્વોટેશન નંબર',date:'તારીખ',taxm:'GST પ્રકાર',taxIntra:'ગુજરાતમાં: CGST + SGST',taxInter:'બીજું રાજ્ય: IGST',items:'આઇટમ',addI:'+ આઇટમ ઉમેરો',addK:'+ કિટ ઉમેરો',itemHint:'દરેક આઇટમની એક લાઇન ઉમેરો. સરખી લાઇન માટે Copy વાપરો. પહેલા કાચ, પછી હાર્ડવેર દેખાય છે.',extra:'ડિસ્કાઉન્ટ અને ખર્ચ',disc:'ડિસ્કાઉન્ટ (રૂ.)',discNote:'GST પહેલાં ઘટાડાશે.',freight:'ટ્રાન્સપોર્ટ / ભાડું (રૂ.)',freightNote:'GST પછી ઉમેરાશે. આના પર GST લાગતો નથી.',totals:'કુલ',settings:'સેટિંગ',gstRate:'GST % (કુલ)',valid:'માન્યતા (દિવસ)',round:'કુલ રકમ નજીકના રૂપિયામાં',terms:'નિયમો અને શરતો (દરેક લાઇનમાં એક)',resetTerms:'શરતો રીસેટ કરો',saved:'સેવ કરેલા ક્વોટેશન',newQ:'નવું',saveQ:'સેવ',pdfQ:'PDF બનાવો',kindG:'કાચ (સાઇઝ મુજબ)',kindO:'હાર્ડવેર / અન્ય (જથ્થો x ભાવ)',desc:'આઇટમનું નામ',det:'વિગત (વૈકલ્પિક)',hsn:'HSN (વૈકલ્પિક)',hsnHint:'ઉદાહરણ: 7005 ફ્લોટ ગ્લાસ, 7007 ટફન, 7009 મિરર, 8302 હાર્ડવેર. HSN તમારા એકાઉન્ટન્ટ પાસે પાકું કરી લો.',szUnit:'સાઇઝનો એકમ',uIn:'ઇંચ (દોરા સાથે)',uFt:'ફૂટ',doraHint:'ઇંચ: દોરા ટપકા (.) પછી લખો. 1 ઇંચ = 8 દોરા. ઉદાહરણ: 36.5 = 36 ઇંચ 5 દોરા (36 5/8). ટપકા પછી ફક્ત 0 થી 7.',szTitle:'સાઇઝ: પહોળાઈ x ઊંચાઈ x પીસ',wLab:'પહોળાઈ',hLab:'ઊંચાઈ',pLab:'પીસ',addSz:'+ બીજી સાઇઝ ઉમેરો',rateSq:'ભાવ પ્રતિ ચોરસ ફૂટ (રૂ.)',qty:'જથ્થો',unit:'એકમ',rate:'ભાવ (રૂ.)',procT:'એજ વર્ક અને કાણાં (વૈકલ્પિક)',edName:'એજ વર્ક (નામ)',edSides:'કિનારી',edAll:'ચારે બાજુ',edW:'ફક્ત પહોળાઈ બાજુ (2)',edH:'ફક્ત ઊંચાઈ બાજુ (2)',edRate:'એજ વર્ક ભાવ પ્રતિ રનિંગ ફૂટ (રૂ.)',hoName:'PDF માં નામ (વૈકલ્પિક, જેમ કે Hole, Cut-out)',hoCnt:'પ્રતિ પીસ કાણાં / કટઆઉટ (સંખ્યા)',hoRate:'દરેકનો ભાવ (રૂ.)',edit:'બદલો',copy:'કૉપિ',del:'કાઢી નાખો',cancel:'રદ',ok:'આઇટમ સેવ કરો',addTitle:'આઇટમ ઉમેરો',editTitle:'આઇટમ બદલો',allok:'બધું બરાબર. PDF બનાવી શકાય.',sub:'પેટા કુલ',discL:'ડિસ્કાઉન્ટ',taxable:'કરપાત્ર મૂલ્ય',tr:'ટ્રાન્સપોર્ટ / ભાડું',ro:'રાઉન્ડ ઓફ',gt:'કુલ રકમ',nitem:'કુલ આઇટમ',tarea:'કુલ કાચ ક્ષેત્રફળ',none:'હજી કોઈ આઇટમ ઉમેરી નથી.',empty:'હજી કોઈ સેવ ક્વોટેશન નથી.',load:'ખોલો',confirmNew:'નવું ક્વોટેશન શરૂ કરવું? સેવ ન કરેલા ફેરફાર જશે.',confirmDel:'આ કાઢી નાખવું?',saveName:'સેવ થયું',pdfDone:'PDF તૈયાર',install:'એપની જેમ રાખવા: બ્રાઉઝર મેનૂમાં Install app / Add to Home screen પસંદ કરો.',inv:'કૃપા કરી સુધારો:',gGlass:'કાચ',gHard:'હાર્ડવેર અને અન્ય',kitT:'કિટ ઉમેરો',kitHint:'કિટથી એક કામનો કાચ અને ફિટિંગ એકસાથે ઉમેરાય છે. જથ્થો ફક્ત સૂચન છે. પછી સાઇઝ અને ભાવ ભરો, અને જે ન જોઈએ તે કાઢી નાખો.',kitSave:'હાલની આઇટમને નવી કિટ તરીકે સેવ કરો',kitClose:'બંધ કરો',kitAdded:'કિટ ઉમેરાઈ. હવે સાઇઝ અને ભાવ ભરો.',kitName:'આ કિટનું નામ',kitNone:'પહેલા થોડી આઇટમ ઉમેરો.',backupT:'બેકઅપ અને રિસ્ટોર',backupNote:'સેવ ક્વોટેશન ફક્ત આ ફોનમાં રહે છે. વચ્ચે વચ્ચે બેકઅપ ફાઇલ બનાવો (WhatsApp કે Drive માં રાખો). નવા ફોનમાં રિસ્ટોર કરો.',bkBtn:'બેકઅપ (ફાઇલ સેવ)',rsBtn:'ફાઇલમાંથી રિસ્ટોર',rsOk:'રિસ્ટોર થયું',rsBad:'આ Satyam Glass ની બેકઅપ ફાઇલ નથી.',rsConfirm:'રિસ્ટોર કરવાથી આ ફોનના સેવ ક્વોટેશન અને સેટિંગ ફાઇલથી બદલાઈ જશે. આગળ વધવું?',bkDone:'બેકઅપ ફાઇલ તૈયાર'}
 };
@@ -792,7 +795,7 @@ function renderSaved(){
 
 /* ---------- item modal ---------- */
 let editIdx=-1,mKind='g',msz=[{w:'',h:'',n:'1'}];
-function setKind(k){mKind=k;[...$('#kind').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('#boxG').classList.toggle('hide',k!=='g');$('#boxO').classList.toggle('hide',k==='g');$('#rateLab').textContent=k==='g'?t('rateSq'):t('rate');mAmt()}
+function setKind(k){mKind=k;[...$('#kind').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('#boxG').classList.toggle('hide',k!=='g');$('#boxO').classList.toggle('hide',k==='g');$('#boxP').classList.toggle('hide',k!=='g');$('#rateLab').textContent=k==='g'?t('rateSq'):t('rate');mAmt()}
 function chkHtml(r){const u=$('#iSu').value;const v=rowVal(u,r);const one=(lab,x)=>x.empty?'':x.err?`<span class="e">${lab}: ${esc(x.err)}</span>`:(u==='in'?`<span>${lab} = ${esc(x.txt)} in</span>`:'');return one(t('wLab'),v.w)+one(t('hLab'),v.h)}
 function renderSz(){
   const u=$('#iSu').value;$('#doraHint').classList.toggle('hide',u!=='in');
